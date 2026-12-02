@@ -61,6 +61,10 @@
     		color: white;
 		}
 
+		button:hover {
+			cursor: pointer;
+		}
+
 		.container {
 			width: 75%;
 			display: grid;
@@ -135,7 +139,7 @@
 		}
 
 
-	    .ptm-dropdown, .germlinearrow, .antigenArrow, .sourceArrow, .classArrow, .typeArrow, .cdrArrow, .glycos-dropdown, .specificityArrow, .special-chain-format-arrow {
+	    .ptm-dropdown, .germlinearrow, .antigenArrow, .sourceArrow, .classArrow, .typeArrow, .cdrArrow, .glycos-dropdown, .specificityArrow, .special-chain-format-arrow, .antigenspeciesArrow {
 			cursor: pointer;
 			padding: 5px 0;
 			width: 100%;
@@ -432,17 +436,19 @@
 
 		</div>
 
-		<div class = 'antigenspeciesArrow' id = 'antigenSpeciesArrow'>Antigen Species</div>
-		<div class = 'species' id = 'antigenSpecies'>
-			<p><b>Multiple selections are ORed together</b></p>
-			<div data-value = 'human'>Human</div>
-			<div data-value = 'cat'>Cat</div>
-			<div data-value = 'dog'>Dog</div>
-			<div data-value = 'rat'>Rat</div>
-			<div id = 'other-antigen-species'>Other</div>
-			<div class = 'antigen-species-enter' id = 'antigen-species-enter'>
-				<input type='text' id = 'other-antigen-species-name'></input>
-				<button class = 'add' id = 'add-antigen-species'>Add other species</button>
+		<div class = 'species-group'>
+			<div class = 'antigenspeciesArrow' id = 'antigenSpeciesArrow'>Antigen Species</div>
+			<div class = 'species' id = 'antigenSpecies'>
+				<p><b>Multiple selections are ORed together</b></p>
+				<div data-value = 'human'>Human</div>
+				<div data-value = 'cat'>Cat</div>
+				<div data-value = 'dog'>Dog</div>
+				<div data-value = 'rat'>Rat</div>
+				<div id = 'other-antigen-species'>Other</div>
+				<div class = 'antigen-species-enter' id = 'antigen-species-enter'>
+					<input type='text' id = 'other-antigen-species-name'></input>
+					<button class = 'add' id = 'add-antigen-species'>Add other species</button>
+				</div>
 			</div>
 		</div>
 

@@ -100,38 +100,51 @@ def build_query(filters):
 		sources = filters.get('antibodySource')
 		cleaned_source = normalise_list(sources['values'])
 		bool_key = '$or' if sources['bool'] == 'OR' else '$and'
-		print(bool_key)
+		conditions = [] #empty array to add conditions to. 
 
 		for source in cleaned_source:
-			query.setdefault(bool_key, []).append(
+			conditions.append(
 				{'Format': {
 					'$regex': r'\b' + source + r'\b',
 					'$options': 'i'
 				}
 			})
 
+		if conditions:
+			query.setdefault('$and', []).append({
+				bool_key: conditions
+			})
+
+
 
 	if filters.get('antibodyType'):
 		types = filters.get('antibodyType')
-		print(types)
 		cleaned_type = normalise_list(types['values'])
 		bool_key = '$or' if types['bool'] == 'OR' else '$and'
+		conditions = []
+
 		if len(types)>0:
 			for type in cleaned_type:
-				query.setdefault(bool_key, []).append(
+				conditions.append(
 					{'Format': {
 						'$regex': r'\b' + type + r'\b',
 						'$options': 'i'
 					}
 				})
+			if conditions:
+				query.setdefault('$and', []).append({
+					bool_key: conditions
+				})
+
 
 	if filters.get('antibodySpecificity'):
 		specs = filters.get('antibodySpecificity')
 		cleaned_spec = normalise_list(specs['values'])
 		bool_key = '$or' if specs['bool'] == 'OR' else '$and'
+		conditions = []
 		for spec in cleaned_spec:
 			if spec == 'monospecific':
-				query.setdefault(bool_key, []).append(
+				conditions.append(
 					{'Format': {
 						'$not': {
 							'$regex': 'specific',
@@ -140,26 +153,34 @@ def build_query(filters):
 					}
 				})
 			else:
-				query.setdefault(bool_key, []).append(
+				conditions.append(
 					{'Format': {
 						'$regex': spec,
 						'$options': 'i'
 					}
 				})
+		if conditions:
+			query.setdefault('$and', []).append({
+				bool_key: conditions
+			})			
 
 
 
 	if filters.get('specialChain'):
 		cleaned_chain = normalise_list(filters['specialChain'])
+		conditions = []
 		for chain in cleaned_chain:
-			query.setdefault('$or', []).append(
+			conditions.append(
 				{'Format': {
 					'$regex': r'\b' + chain + r'\b',
 					'$options': 'i'
 				}
 			})
 
-
+		if conditions:
+			query.setdefault('$and', []).append({
+				'$or': conditions
+			})
 
 
 
@@ -174,7 +195,7 @@ def build_query(filters):
 				 for value in heavyptmdic['values']]
 			)
 		elif ptm_bool == 'OR':
-			query.setdefault('$or', []).append(
+			query.setdefault('$and', []).append(
 				{'HeavyConfirmedPTM.Type': {'$in': heavyptmdic['values']}}
 			)		
 		else:
@@ -191,7 +212,7 @@ def build_query(filters):
 				 for value in lightptmdic['values']]
 			)
 		elif ptm_bool == 'OR':
-			query.setdefault('$or', []).append(
+			query.setdefault('$and', []).append(
 				{'LightConfirmedPTM.Type': {'$in': lightptmdic['values']}}
 			)
 
@@ -207,25 +228,36 @@ def build_query(filters):
 
 		if len(antigenDic['genes'])>0:
 			cleaned_genes = normalise_list(antigenDic['genes'])
-			gene_query = '|'.join(cleaned_genes) if antigenDic['bool'] == 'OR' else '&'.join(cleaned_genes)
-			antigen_search.append({'Antigen.Gene': {
-					'$regex': gene_query,
-					'$options': 'i'	
-				}		
-			})
+			for gene in cleaned_genes:
+				antigen_search.append({'Antigen.Gene': {
+						'$regex': re.escape(gene),
+						'$options': 'i'	
+					}		
+				})
 
 		if len(antigenDic['names'])>0:
 			cleaned_names = normalise_list(antigenDic['names'])
-			pattern = "(" + "|".join(antigenDic["names"]) + ")" if antigenDic['bool'] == 'OR' else "(" + "&".join(antigenDic["names"]) + ")"
-			antigen_search.append({
-				"Antigen.Name" : {
-					"$regex": pattern,
-					"$options": "i"
-				}
-			})
+			for name in cleaned_names:
+				antigen_search.append({
+					'$or': [
+						{
+							"Antigen.Name" : {
+								"$regex": re.escape(name),
+								"$options": "i"
+							}
+						}, 
+						{
+							"Antigen.Pseudonyms" : {
+								"$regex": re.escape(name),
+								"$options": "i"
+							}
+						}
+					]
+				})
 
 		if len(antigenDic['species'])>0:
 			cleaned_species = normalise_list(antigenDic['species'])
+
 			if 'dog' in cleaned_species:
 				cleaned_species.append('canine') #antigen species sometimes has dog and sometimes canine. this line ensures both results are returned.
 			species_query = '^(' + '|'.join(cleaned_species) + ')\\b' #species_query means the first word in Antigen.Name from the database can be queried, because this describes the species
@@ -385,7 +417,7 @@ def build_query(filters):
 				if mutationLDic['bool'] == 'OR':
 					query['MutationL.Reason'] = {'$in': reasons}
 
-				elif mutationHDic['bool'] == 'AND':
+				elif mutationLDic['bool'] == 'AND':
 					query['MutationL.Reason'] = {'$all': reasons}
 
 
