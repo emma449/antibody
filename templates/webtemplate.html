@@ -302,517 +302,529 @@
 	<div class="container">
 
 
-		<div class="antibodysource" id="antibodysource">
-			<div class="sourceArrow" id = 'sourceArrow'>Antibody Source</div>
-			<div class = "sourcedropdown" id = "sourcedropdown">
-				<div class = 'bool' id = 'source_bool'>
-					<input type = 'radio' name = 'source_bool' id = 'source_and' value='AND'>
-					<label for = 'source_and'>AND</label>
-					<input type = 'radio' name = 'source_bool' value='OR' id = 'source_or' checked="checked">
-					<label for = 'source_or'>OR</label>
-				</div>
-				<div data-value="canine">Canine</div>
-				<div data-value = 'cat'>Cat</div>
-				<div data-value ="chimeric">Chimeric</div>
-				<div data-value="human">Human</div>
-				<div data-value="humanized">Humanized</div>
-				<div data-value = 'pig'>Pig</div>
-				<div class = 'antibody-source-enter' id = 'antibody-source-enter'>
-					<input type='text' id = 'other-antibody-source'></input>
-					<button class = 'add' id = 'add-antibody-source'>Add other</button>
-				</div>
-			</div>
-
-		</div>
-
-		<div class = 'cdr' id = 'cdr'>
-			<div class="cdrArrow" id = "cdrArrow">CDR Source</div>
-			<div class = 'cdrsourcemenu' id = 'cdrsourcemenu'>
-				<p><b>Multiple selections are ORed together</b></p>
-				<div data-value = 'Lama pacos'>Alpaca (Lama pacos)</div>
-				<div data-value = 'Rattus norvegicus'>Brown rat (Rattus norvegicus)</div>
-				<div data-value= 'Camelus bactrianus'>Camelus bactrianus</div>
-				<div data-value = 'Oryctolagus cuniculus'>European rabbit (Oryctolagus cuniculus)</div>
-				<div data-value = 'Mus musculus'>House mouse (Mus musculus)</div>
-				<div data-value = 'Homo sapiens'>Human (Homo sapiens)</div>
-				<div data-value = 'Lama glama'>Llama (Lama glama)</div>
-
-			</div>
-
-
-		</div>
-
-
-		<div class="antigen" id="antigen">
-			<div class="antigenArrow" id = 'antigenArrow'>Antigen</div>
-
-			<div class = "antigenlist" id = "antigenlist">
-				<div class = 'bool' id = 'antigen_bool'>
-					<input type = 'radio' name = 'antigen_bool' id = 'antigen_and' value='AND'>
-					<label for = 'antigen_and'>AND</label>
-					<input type = 'radio' name = 'antigen_bool' value='OR' id = 'antigen_or' checked="checked">
-					<label for = 'antigen_or'>OR</label>
-				</div>
-
-				<div class = 'antigenName' id='antigenName'>Name
-					<input type = 'text' id = 'antigenNameText'></input>
-					<button class = 'add' id = 'add-antigen-name'>Add name</button>
-				</div>
-
-				<div class = 'antigenGene' id='antigenGene'>Gene
-					<input type = 'text' id = 'antigenGeneText'></input>
-					<button class = 'add' id = 'add-antigen-gene'>Add gene</button>
-				</div>
-
-			</div>
-
-		</div>
-
-		<div class = 'species-group'>
-			<div class = 'antigenspeciesArrow' id = 'antigenSpeciesArrow'>Antigen Species</div>
-			<div class = 'species' id = 'antigenSpecies'>
-				<p><b>Multiple selections are ORed together</b></p>
-				<div data-value = 'human'>Human</div>
-				<div data-value = 'cat'>Cat</div>
-				<div data-value = 'dog'>Dog</div>
-				<div data-value = 'rat'>Rat</div>
-				<div id = 'other-antigen-species'>Other</div>
-				<div class = 'antigen-species-enter' id = 'antigen-species-enter'>
-					<input type='text' id = 'other-antigen-species-name'></input>
-					<button class = 'add' id = 'add-antigen-species'>Add other species</button>
-				</div>
-			</div>
-		</div>
-
-
-
-
-		<div class = 'specificity' id = 'specificity'>
-			<div class = 'specificityArrow' id = 'specificityArrow'>Antibody Specificity</div>
-			<div class = 'specificityMenu' id = 'specificityMenu'>
-				<p><b>Multiple selections within each class are ORed together. Select multispecific alone, without selecting any other dropdown options, for all multispecific records</b></p>
-				<div data-value = 'monospecific'>Monospecific</div>
-				<div class = 'specific' id = 'specific'>Multispecific</div>
-				<div class = 'multi-options' id = 'multi-options'>
-					<div data-value = 'bispecific'>Bispecific</div>
-					<div data-value = 'trispecific'>Trispecific</div>
-					<div data-value = 'tetraspecific'>Tetraspecific</div>
-				</div>
-			</div>
-		</div>
-
-
-
-
-		<div class = "type" id = "type">
-			<div class = "typeArrow" id = 'typeArrow'>Antibody Type (Conjugated/Fusion)</div>
-			<div class = "typeMenu" id = "typeMenu">
-				<div class = 'bool' id = 'type_bool'>
-					<input type = 'radio' name = 'type_bool' id = 'type_and' value='AND'>
-					<label for = 'type_and'>AND</label>
-					<input type = 'radio' name = 'type_bool' value='OR' id = 'type_or' checked="checked">
-					<label for = 'type_or'>OR</label>
-				</div>
-				<div data-value="conjugated">Conjugated</div>
-				<div  data-value="fusion" >Fusion</div>
-				<div class = 'antibody-type-enter' id = 'antibody-type-enter'>
-					<input type='text' id = 'other-antibody-type'></input>
-					<button class = 'add' id = 'add-antibody-type'>Add other</button>
-				</div>
-			</div>
-		</div>
-
-		<div class = 'mutation-group'>
-
-			<div class = mutation-select>Mutation Present
-				<select id = 'mutationPresent' class = 'mutationPresent'>
-					<option value = 'select'>Yes/No</option>
-					<option value = 'yes'>Yes</option>
-					<option value = 'no'>No</option>
-				</select>
-			</div>
-
-			<div class = "mutation" id = 'mutationMenu'>
-
-				<div class="mutation-select">
-					<div class = 'mutationArrow' id = 'mutationHArrow'>Mutation Present in H</div>
-						<select id = 'mutationHPresent' class = 'mutationPresent'>
-							<option value = 'select'>Yes/No</option>
-							<option value = "yes">Yes</option>
-							<option value = "no">No</option>
-						</select>
-				</div>
-
-				<div class="reasonsArrow" id = 'HreasonsArrow'>Mutation Reasons</div>
-				<div class = "reasonlist" id = "Hreasonlist">
-					<div class = 'bool' id = 'mutationH_bool'>
-						<input type = 'radio' name = 'mutationH_bool' id = 'h_and' value='AND'>
-						<label for = 'h_and'>AND</label>
-						<input type = 'radio' name = 'mutationH_bool' value='OR' id = 'h_or' checked="checked">
-						<label for = 'h_or'>OR</label>
+		<div class = 'group'>
+			<div class="antibodysource" id="antibodysource">
+				<div class="sourceArrow" id = 'sourceArrow'>Antibody Source</div>
+				<div class = "sourcedropdown" id = "sourcedropdown">
+					<div class = 'bool' id = 'source_bool'>
+						<input type = 'radio' name = 'source_bool' id = 'source_and' value='AND'>
+						<label for = 'source_and'>AND</label>
+						<input type = 'radio' name = 'source_bool' value='OR' id = 'source_or' checked="checked">
+						<label for = 'source_or'>OR</label>
 					</div>
-					<div data-value = 'add disulfide'>Add disulfide</div>
-					<div data-value = 'add hinge disulfide'>Add hinge disulfide</div>
-					<div data-value = "avoid free thiol">Avoid free thiol</div>
-					<div data-value = "artificial disulfide">Artificial Disulfide</div>
-					<div data-value = "bispecific formation">Bispecific formation</div>
-					<div data-value = 'change isoelectric point'>Change isoelectric point</div>
-					<div data-value = 'conjugation site'>Conjugation site</div>
-					<div data-value = 'disulfide'>Disulfide</div>
-					<div data-value = 'enhance ADCC'>Enhance ADCC</div>
-					<div data-value = 'enhance CD16 binding'>Enhance CD16 binding</div>
-					<div data-value = 'enhance Fc-effector functions and eliminate complement binding'>Enhance Fc-effector functions and eliminate complement binding</div>
-					<div data-value = 'enhance FcGammaR'>Enhance FcGammaR binding</div>
-					<div data-value = 'enhance FcRn binding'>Enhance FcRn binding</div>
-					<div data-value = 'enforce pairing'>Enforce pairing</div>
-					<div data-value = 'extend half life'>Extend half life</div>
-					<div data-value = 'heterodimer formation hole'>Heterodimer formation hole</div>
-					<div data-value = 'heterodimer formation knob'>Heterodimer formation knob</div>
-					<div data-value = 'heterodimer formation negative charge'>Heterodimer formation negative charge</div>
-					<div data-value = 'heterodimer formation positive charge'>Heterodimer formation positive charge</div>
-					<div data-value = 'hexamer formation'>Hexamer formation</div>
-					<div data-value = 'hinge stabilization'>Hinge stabilization</div>
-					<div data-value = 'increase flexibility'>Increase flexibility</div>
-					<div data-value = 'increase stability'>Increase stability</div>
-					<div data-value = 'modify pI for purification'>Modify pI for purification</div>
-					<div data-value = 'non-functional'>Non-functional mutation</div>
-					<div data-value = 'prevent oxidation'>Prevent oxidation</div>
-					<div data-value = 'prevent Protein A binding'>Prevent Protein A binding</div>
-					<div data-value = 'reduce ADCC'>Reduce ADCC</div>
-					<div data-value = 'reduce ADCC and ADCP'>Reduce ADCC and ADCP</div>
-					<div data-value = 'reduce ADCC and CDC'>Reduce ADCC and CDC</div>
-					<div data-value = 'reduce C1q binding'>Reduce C1q binding</div>
-					<div data-value = 'reduce C1q binding and CDC'>Reduce C1q binding and CDC</div>
-					<div data-value = 'reduce CDC'>Reduce CDC</div>
-					<div data-value = 'reduce effector functions'>Reduce effector functions</div>
-					<div data-value = 'reduce FcGammaR and C1q binding'>Reduce FcGammaR and C1q binding</div>
-					<div data-value = 'reduce FcGammaR binding'>Reduce FcGammaR binding</div>
-					<div data-value = 'reduce FcRn binding'>Reduce FcRn binding</div>
-					<div data-value = 'reduce immunogenicity'>Reduce immunogenicity</div>
-					<div data-value = 'reduce pI'>Reduce pI</div>
-					<div data-value = 'reduce proteolysis'>Reduce proteolysis</div>
-					<div data-value = 'remove disulfide'>Remove disulfide</div>
-					<div data-value = 'remove free cysteine'>Remove free cysteine</div>
-					<div data-value = 'remove glycosylation site'>Remove glycosylation site</div>
-					<div data-value = 'remove standard disulfide'>Remove standard disulfide</div>
-					<div data-value = 'remove unpaired cysteine'>Remove unpaired cysteine</div>
-					<div data-value = 'stabilization'>Stabilization</div>
-					<div class = 'addOtherReason' id='addOtherHReason'>
-						<input type = 'text' id = 'otherHReasonText'></input>
-						<button class = 'add' id = 'add-other-hreason'>Add reason</button>
+					<div data-value="canine">Canine</div>
+					<div data-value = 'cat'>Cat</div>
+					<div data-value ="chimeric">Chimeric</div>
+					<div data-value="human">Human</div>
+					<div data-value="humanized">Humanized</div>
+					<div data-value = 'pig'>Pig</div>
+					<div class = 'antibody-source-enter' id = 'antibody-source-enter'>
+						<input type='text' id = 'other-antibody-source'></input>
+						<button class = 'add' id = 'add-antibody-source'>Add other</button>
+					</div>
+				</div>
+
+			</div>
+
+			<div class = 'cdr' id = 'cdr'>
+				<div class="cdrArrow" id = "cdrArrow">CDR Source</div>
+				<div class = 'cdrsourcemenu' id = 'cdrsourcemenu'>
+					<p><b>Multiple selections are ORed together</b></p>
+					<div data-value = 'Lama pacos'>Alpaca (Lama pacos)</div>
+					<div data-value = 'Rattus norvegicus'>Brown rat (Rattus norvegicus)</div>
+					<div data-value= 'Camelus bactrianus'>Camelus bactrianus</div>
+					<div data-value = 'Oryctolagus cuniculus'>European rabbit (Oryctolagus cuniculus)</div>
+					<div data-value = 'Mus musculus'>House mouse (Mus musculus)</div>
+					<div data-value = 'Homo sapiens'>Human (Homo sapiens)</div>
+					<div data-value = 'Lama glama'>Llama (Lama glama)</div>
+
+				</div>
+
+
+			</div>
+
+
+			<div class="antigen" id="antigen">
+				<div class="antigenArrow" id = 'antigenArrow'>Antigen</div>
+
+				<div class = "antigenlist" id = "antigenlist">
+					<div class = 'bool' id = 'antigen_bool'>
+						<input type = 'radio' name = 'antigen_bool' id = 'antigen_and' value='AND'>
+						<label for = 'antigen_and'>AND</label>
+						<input type = 'radio' name = 'antigen_bool' value='OR' id = 'antigen_or' checked="checked">
+						<label for = 'antigen_or'>OR</label>
 					</div>
 
-				</div>
-
-				<div class="mutation-select">
-					<div class = 'mutationArrow' id = 'mutationLArrow'>Mutation Present in L</div>
-						<select id = 'mutationLPresent' class = 'mutationPresent'>
-							<option value = 'select'>Yes/No</option>
-							<option value = "yes">Yes</option>
-							<option value = "no">No</option>
-						</select>
-				</div>
-
-				<div class="reasonsArrow" id = 'LreasonsArrow'>Mutation Reasons</div>
-				<div class = "reasonlist" id = "Lreasonlist">
-					<div class = 'bool' id = 'mutationL_bool'>
-						<input type = 'radio' name = 'mutationL_bool' id = 'l_and' value='AND'>
-						<label for = 'l_and'>AND</label>
-						<input type = 'radio' name = 'mutationL_bool' value='OR' id = 'l_or' checked="checked">
-						<label for = 'l_or'>OR</label>
+					<div class = 'antigenName' id='antigenName'>Name
+						<input type = 'text' id = 'antigenNameText'></input>
+						<button class = 'add' id = 'add-antigen-name'>Add name</button>
 					</div>
 
-					<div data-value = 'add disulfide'>Add disulfide</div>
-					<div data-value = 'add hinge disulfide'>Add hinge disulfide</div>
-					<div data-value = "avoid free thiol">Avoid free thiol</div>
-					<div data-value = "artificial disulfide">Artificial Disulfide</div>
-					<div data-value = "bispecific formation">Bispecific formation</div>
-					<div data-value = 'change isoelectric point'>Change isoelectric point</div>
-					<div data-value = 'conjugation site'>Conjugation site</div>
-					<div data-value = 'disulfide'>Disulfide</div>
-					<div data-value = 'enhance ADCC'>Enhance ADCC</div>
-					<div data-value = 'enhance CD16 binding'>Enhance CD16 binding</div>
-					<div data-value = 'enhance Fc-effector functions and eliminate complement binding'>Enhance Fc-effector functions and eliminate complement binding</div>
-					<div data-value = 'enhance FcGammaR'>Enhance FcGammaR binding</div>
-					<div data-value = 'enhance FcRn binding'>Enhance FcRn binding</div>
-					<div data-value = 'enforce pairing'>Enforce pairing</div>
-					<div data-value = 'extend half life'>Extend half life</div>
-					<div data-value = 'heterodimer formation hole'>Heterodimer formation hole</div>
-					<div data-value = 'heterodimer formation knob'>Heterodimer formation knob</div>
-					<div data-value = 'heterodimer formation negative charge'>Heterodimer formation negative charge</div>
-					<div data-value = 'heterodimer formation positive charge'>Heterodimer formation positive charge</div>
-					<div data-value = 'hexamer formation'>Hexamer formation</div>
-					<div data-value = 'hinge stabilization'>Hinge stabilization</div>
-					<div data-value = 'increase flexibility'>Increase flexibility</div>
-					<div data-value = 'increase stability'>Increase stability</div>
-					<div data-value = 'modify pI for purification'>Modify pI for purification</div>
-					<div data-value = 'non-functional'>Non-functional mutation</div>
-					<div data-value = 'prevent oxidation'>Prevent oxidation</div>
-					<div data-value = 'prevent Protein A binding'>Prevent Protein A binding</div>
-					<div data-value = 'reduce ADCC'>Reduce ADCC</div>
-					<div data-value = 'reduce ADCC and ADCP'>Reduce ADCC and ADCP</div>
-					<div data-value = 'reduce ADCC and CDC'>Reduce ADCC and CDC</div>
-					<div data-value = 'reduce C1q binding'>Reduce C1q binding</div>
-					<div data-value = 'reduce C1q binding and CDC'>Reduce C1q binding and CDC</div>
-					<div data-value = 'reduce CDC'>Reduce CDC</div>
-					<div data-value = 'reduce effector functions'>Reduce effector functions</div>
-					<div data-value = 'reduce FcGammaR and C1q binding'>Reduce FcGammaR and C1q binding</div>
-					<div data-value = 'reduce FcGammaR binding'>Reduce FcGammaR binding</div>
-					<div data-value = 'reduce FcRn binding'>Reduce FcRn binding</div>
-					<div data-value = 'reduce immunogenicity'>Reduce immunogenicity</div>
-					<div data-value = 'reduce pI'>Reduce pI</div>
-					<div data-value = 'reduce proteolysis'>Reduce proteolysis</div>
-					<div data-value = 'remove disulfide'>Remove disulfide</div>
-					<div data-value = 'remove free cysteine'>Remove free cysteine</div>
-					<div data-value = 'remove glycosylation site'>Remove glycosylation site</div>
-					<div data-value = 'remove standard disulfide'>Remove standard disulfide</div>
-					<div data-value = 'remove unpaired cysteine'>Remove unpaired cysteine</div>
-					<div data-value = 'stabilization'>Stabilization</div>
-					<div class = 'addOtherReason' id='addOtherLReason'>
-						<input type = 'text' id = 'otherLReasonText'></input>
-						<button class = 'add' id = 'add-other-lreason'>Add reason</button>
+					<div class = 'antigenGene' id='antigenGene'>Gene
+						<input type = 'text' id = 'antigenGeneText'></input>
+						<button class = 'add' id = 'add-antigen-gene'>Add gene</button>
 					</div>
 
 				</div>
 
 			</div>
-		</div>
+
+			<div class = 'species-group'>
+				<div class = 'antigenspeciesArrow' id = 'antigenSpeciesArrow'>Antigen Species</div>
+				<div class = 'species' id = 'antigenSpecies'>
+					<p><b>Multiple selections are ORed together</b></p>
+					<div data-value = 'human'>Human</div>
+					<div data-value = 'cat'>Cat</div>
+					<div data-value = 'dog'>Dog</div>
+					<div data-value = 'rat'>Rat</div>
+					<div id = 'other-antigen-species'>Other</div>
+					<div class = 'antigen-species-enter' id = 'antigen-species-enter'>
+						<input type='text' id = 'other-antigen-species-name'></input>
+						<button class = 'add' id = 'add-antigen-species'>Add other species</button>
+					</div>
+				</div>
+			</div>
 
 
-		<div class = 'special-chain-format'>
-		<div class = 'special-chain-format-arrow' id = "special-chain-format-arrow">Special formats</div>
-			<div class = 'special-chain-menu' id = 'special-chain-menu'>
-				<p><b>Multiple selections are ORed together</b></p>
-				<div data-value = "crossmab">Crossmab</div>
-				<div data-value = "dimer">Dimer</div>
-				<div data-value = "fab">Fab</div>
-				<div data-value = "scfv">scFv</div>
-				<div data-value = "xscfv">XscFv</div>
-				<div id = 'other-special-chain-class'>Other</div>
-				<div class = 'special-chain-enter' id = 'speical-chain-enter'>
-					<input type='text' id = 'special-chain-name'></input>
-					<button class = 'add' id = 'add-special-chain'>Add other</button>
+
+
+			<div class = 'specificity' id = 'specificity'>
+				<div class = 'specificityArrow' id = 'specificityArrow'>Poly-specificity</div>
+				<div class = 'specificityMenu' id = 'specificityMenu'>
+					<p><b>Multiple selections within each class are ORed together. Select multispecific alone, without selecting any other dropdown options, for all multispecific records</b></p>
+					<div data-value = 'monospecific'>Monospecific</div>
+					<div class = 'specific' id = 'specific'>Multispecific</div>
+					<div class = 'multi-options' id = 'multi-options'>
+						<div data-value = 'bispecific'>Bispecific</div>
+						<div data-value = 'trispecific'>Trispecific</div>
+						<div data-value = 'tetraspecific'>Tetraspecific</div>
+					</div>
 				</div>
 			</div>
 		</div>
 
 
 
+		<div class = 'group'>
+			<div class = "type" id = "type">
+				<div class = "typeArrow" id = 'typeArrow'>Antibody Type (Conjugated/Fusion)</div>
+				<div class = "typeMenu" id = "typeMenu">
+					<div class = 'bool' id = 'type_bool'>
+						<input type = 'radio' name = 'type_bool' id = 'type_and' value='AND'>
+						<label for = 'type_and'>AND</label>
+						<input type = 'radio' name = 'type_bool' value='OR' id = 'type_or' checked="checked">
+						<label for = 'type_or'>OR</label>
+					</div>
+					<div data-value="conjugated">Conjugated</div>
+					<div  data-value="fusion" >Fusion</div>
+					<div class = 'antibody-type-enter' id = 'antibody-type-enter'>
+						<input type='text' id = 'other-antibody-type'></input>
+						<button class = 'add' id = 'add-antibody-type'>Add other</button>
+					</div>
+				</div>
+			</div>
+		</div>
 
-		<div class = "ptm">
-			<div class = "ptm-dropdown" id = "PTMdropdown">PTM</div>
-			<div class = "ptm-options" id = "ptmOptions">
-				<div class = "heavyptm" id =  'heavyptm'>
 
+		<div class = 'group'>
+			<div class = 'mutation-group'>
 
+				<div class = mutation-select>Mutation Present
+					<select id = 'mutationPresent' class = 'mutationPresent'>
+						<option value = 'select'>Yes/No</option>
+						<option value = 'yes'>Yes</option>
+						<option value = 'no'>No</option>
+					</select>
+				</div>
 
-					<div class="heavytypeArrow" id = 'heavytypeArrow'><b>Heavy chain</b></div>
-					<div class = "heavyPTMtypeMenu" id = 'heavyPTMtypeMenu'>
+				<div class = "mutation" id = 'mutationMenu'>
 
-						<div class = 'bool' id = 'heavyPTM_bool'>
-							<input type = 'radio' name = 'heavyptm_bool' id = 'heavyptm_and' value='AND'>
-							<label for = 'heavyptm_and'>AND</label>
-							<input type = 'radio' name = 'heavyptm_bool' value='OR' id = 'heavyptm_or' checked="checked">
-							<label for = 'heavyptm_or'>OR</label>
-							<input type = 'radio' name = 'heavyptm_bool' id = 'heavyptm_not' value='NOT'>
-							<label for = 'heavyptm_not'>None of</label>		
+					<div class="mutation-select">
+						<div class = 'mutationArrow' id = 'mutationHArrow'>Mutation Present in H</div>
+							<select id = 'mutationHPresent' class = 'mutationPresent'>
+								<option value = 'select'>Yes/No</option>
+								<option value = "yes">Yes</option>
+								<option value = "no">No</option>
+							</select>
+					</div>
+
+					<div class="reasonsArrow" id = 'HreasonsArrow'>Mutation Reasons</div>
+					<div class = "reasonlist" id = "Hreasonlist">
+						<div class = 'bool' id = 'mutationH_bool'>
+							<input type = 'radio' name = 'mutationH_bool' id = 'h_and' value='AND'>
+							<label for = 'h_and'>AND</label>
+							<input type = 'radio' name = 'mutationH_bool' value='OR' id = 'h_or' checked="checked">
+							<label for = 'h_or'>OR</label>
+						</div>
+						<div data-value = 'add disulfide'>Add disulfide</div>
+						<div data-value = 'add hinge disulfide'>Add hinge disulfide</div>
+						<div data-value = "avoid free thiol">Avoid free thiol</div>
+						<div data-value = "artificial disulfide">Artificial Disulfide</div>
+						<div data-value = "bispecific formation">Bispecific formation</div>
+						<div data-value = 'change isoelectric point'>Change isoelectric point</div>
+						<div data-value = 'conjugation site'>Conjugation site</div>
+						<div data-value = 'disulfide'>Disulfide</div>
+						<div data-value = 'enhance ADCC'>Enhance ADCC</div>
+						<div data-value = 'enhance CD16 binding'>Enhance CD16 binding</div>
+						<div data-value = 'enhance Fc-effector functions and eliminate complement binding'>Enhance Fc-effector functions and eliminate complement binding</div>
+						<div data-value = 'enhance FcGammaR'>Enhance FcGammaR binding</div>
+						<div data-value = 'enhance FcRn binding'>Enhance FcRn binding</div>
+						<div data-value = 'enforce pairing'>Enforce pairing</div>
+						<div data-value = 'extend half life'>Extend half life</div>
+						<div data-value = 'heterodimer formation hole'>Heterodimer formation hole</div>
+						<div data-value = 'heterodimer formation knob'>Heterodimer formation knob</div>
+						<div data-value = 'heterodimer formation negative charge'>Heterodimer formation negative charge</div>
+						<div data-value = 'heterodimer formation positive charge'>Heterodimer formation positive charge</div>
+						<div data-value = 'hexamer formation'>Hexamer formation</div>
+						<div data-value = 'hinge stabilization'>Hinge stabilization</div>
+						<div data-value = 'increase flexibility'>Increase flexibility</div>
+						<div data-value = 'increase stability'>Increase stability</div>
+						<div data-value = 'modify pI for purification'>Modify pI for purification</div>
+						<div data-value = 'non-functional'>Non-functional mutation</div>
+						<div data-value = 'prevent oxidation'>Prevent oxidation</div>
+						<div data-value = 'prevent Protein A binding'>Prevent Protein A binding</div>
+						<div data-value = 'reduce ADCC'>Reduce ADCC</div>
+						<div data-value = 'reduce ADCC and ADCP'>Reduce ADCC and ADCP</div>
+						<div data-value = 'reduce ADCC and CDC'>Reduce ADCC and CDC</div>
+						<div data-value = 'reduce C1q binding'>Reduce C1q binding</div>
+						<div data-value = 'reduce C1q binding and CDC'>Reduce C1q binding and CDC</div>
+						<div data-value = 'reduce CDC'>Reduce CDC</div>
+						<div data-value = 'reduce effector functions'>Reduce effector functions</div>
+						<div data-value = 'reduce FcGammaR and C1q binding'>Reduce FcGammaR and C1q binding</div>
+						<div data-value = 'reduce FcGammaR binding'>Reduce FcGammaR binding</div>
+						<div data-value = 'reduce FcRn binding'>Reduce FcRn binding</div>
+						<div data-value = 'reduce immunogenicity'>Reduce immunogenicity</div>
+						<div data-value = 'reduce pI'>Reduce pI</div>
+						<div data-value = 'reduce proteolysis'>Reduce proteolysis</div>
+						<div data-value = 'remove disulfide'>Remove disulfide</div>
+						<div data-value = 'remove free cysteine'>Remove free cysteine</div>
+						<div data-value = 'remove glycosylation site'>Remove glycosylation site</div>
+						<div data-value = 'remove standard disulfide'>Remove standard disulfide</div>
+						<div data-value = 'remove unpaired cysteine'>Remove unpaired cysteine</div>
+						<div data-value = 'stabilization'>Stabilization</div>
+						<div class = 'addOtherReason' id='addOtherHReason'>
+							<input type = 'text' id = 'otherHReasonText'></input>
+							<button class = 'add' id = 'add-other-hreason'>Add reason</button>
 						</div>
 
-						<div data-value = "amidation">amidation</div>
-						<div data-value = 'cterclip'>cterclip</div>
-						<div data-value = "deamidation">deamidation</div>
-						<div data-value = "glycation">glycation</div>
-						<div data-value = "hydroxylation">hydroxylation</div>
-						<div data-value = 'isomerization'>isomerization</div>
-						<div data-value = "nterdeformylate">nterdeformylate</div>
-						<div data-value = "nterpca">nterpca</div>
-						<div data-value = "oxidation">oxidation</div>
-						<div data-value = 'succinide-formation'>succinide formation</div>
-						<div data-value = "succinimide-formation">succinimide formation</div>
 					</div>
 
+					<div class="mutation-select">
+						<div class = 'mutationArrow' id = 'mutationLArrow'>Mutation Present in L</div>
+							<select id = 'mutationLPresent' class = 'mutationPresent'>
+								<option value = 'select'>Yes/No</option>
+								<option value = "yes">Yes</option>
+								<option value = "no">No</option>
+							</select>
+					</div>
 
-
-				</div>
-				<div class = "lightptm" id = 'lightptm'>
-
-					<div class="lighttypeArrow" id = "lighttypeArrow"><b>Light chain</b></div>
-					<div class = "lightPTMtypeMenu" id = 'lightPTMtypeMenu'>
-
-						<div class = 'bool' id = 'lightPTM_bool'>
-							<input type = 'radio' name = 'lightptm_bool' id = 'lightptm_and' value='AND'>
-							<label for = 'lightptm_and'>AND</label>
-							<input type = 'radio' name = 'lightptm_bool' value='OR' id = 'lightptm_or' checked="checked">
-							<label for = 'lightptm_or'>OR</label>
-							<input type = 'radio' name = 'lightptm_bool' id = 'lightptm_not' value='NOT'>
-							<label for = 'lightptm_not'>None of</label>		
+					<div class="reasonsArrow" id = 'LreasonsArrow'>Mutation Reasons</div>
+					<div class = "reasonlist" id = "Lreasonlist">
+						<div class = 'bool' id = 'mutationL_bool'>
+							<input type = 'radio' name = 'mutationL_bool' id = 'l_and' value='AND'>
+							<label for = 'l_and'>AND</label>
+							<input type = 'radio' name = 'mutationL_bool' value='OR' id = 'l_or' checked="checked">
+							<label for = 'l_or'>OR</label>
 						</div>
 
-						<div data-value = "amidation">amidation</div>
-						<div data-value = 'cterclip'>cterclip</div>
-						<div data-value = "deamidation">deamidation</div>
-						<div data-value = "glycation">glycation</div>
-						<div data-value = "hydroxylation">hydroxylation</div>
-						<div data-value = 'isomerization'>isomerization</div>
-						<div data-value = "nterdeformylate">nterdeformylate</div>
-						<div data-value = "nterpca">nterpca</div>
-						<div data-value = "oxidation">oxidation</div>
-						<div data-value = 'succinide-formation'>succinide formation</div>
-						<div data-value = "succinimide-formation">succinimide formation</div>
-					</div>
-
-
-				</div>
-			</div>
-		</div>
-
-		<div class = 'glycos' id = 'glycos'>
-
-			<div class = "glycos-dropdown" id = "glycosdropdown">Glycosylation sites</div>
-			<div class = 'glycos-options' id = 'glycosoptions'>
-
-				<div class = 'heavyglycosArrow' id = 'heavyglycosArrow'><b>Heavy glycosylation sites</b></div>
-				<div class = 'heavy-glycos-options' id = 'heavy-glycos-options'>
-
-					<div class="potential-select" id="potential-select">
-						<select class = 'heavyglycospotentialconfirmed' id = 'heavyglycospotentialconfirmed'>
-							<option value = 'default'>Select potential or confirmed</option>
-							<option value = "both">Potential OR confirmed</option>
-							<option value = "potential">Potential</option>
-							<option value = "confirmed">Confirmed</option>
-						</select>
-					</div>
-
-					<div class = 'heavyglycoslinksArrow' id = 'heavyglycoslinksArrow'>Glycosylation links</div>
-					<div class = "heavyglycoslinks" id = "heavyglycoslinks">
-						<div class = 'bool' id = 'heavygylocs_bool'>
-							<input type = 'radio' name = 'heavyglycos_bool' id = 'heavyglycos_and' value='AND'>
-							<label for = 'heavyglycos_and'>AND</label>
-							<input type = 'radio' name = 'heavyglycos_bool' value='OR' id = 'heavyglycos_or' checked="checked">
-							<label for = 'heavyglycos_or'>OR</label>
-							<input type = 'radio' name = 'heavyglycos_bool' id = 'heavyglycos_not' value='NOT'>
-							<label for = 'heavyglycos_not'>None of</label>		
-						</div>
-						<div data-value = 'n'>N-linked</div>
-						<div data-value = 'o'>O-linked</div>
-					</div>
-
-				</div>
-
-				<div class = 'lightglycosArrow' id = 'lightglycosArrow'><b>Light glycosylation sites</b></div>
-				<div class = 'light-glycos-options' id = 'light-glycos-options'>
-					<div class="potential-select" id="potential-select">
-						<select class = 'lightglycospotentialconfirmed' id = 'lightglycospotentialconfirmed'>
-							<option value = 'default'>Select potential or confirmed</option>
-							<option value = "both">Potential OR confirmed</option>
-							<option value = "potential">Potential</option>
-							<option value = "confirmed">Confirmed</option>
-						</select>
-					</div>
-
-					<div class = 'lightglycoslinksArrow' id = 'lightglycoslinksArrow'>Glycosylation links</div>
-					<div class = "lightglycoslinks" id = "lightglycoslinks">
-						<div class = 'bool' id = 'lightgylocs_bool'>
-							<input type = 'radio' name = 'lightglycos_bool' id = 'lightglycos_and' value='AND'>
-							<label for = 'lightglycos_and'>AND</label>
-							<input type = 'radio' name = 'lightglycos_bool' value='OR' id = 'lightglycos_or' checked="checked">
-							<label for = 'lightglycos_or'>OR</label>
-							<input type = 'radio' name = 'lightglycos_bool' id = 'lightglycos_not' value='NOT'>
-							<label for = 'lightglycos_not'>None of</label>		
+						<div data-value = 'add disulfide'>Add disulfide</div>
+						<div data-value = 'add hinge disulfide'>Add hinge disulfide</div>
+						<div data-value = "avoid free thiol">Avoid free thiol</div>
+						<div data-value = "artificial disulfide">Artificial Disulfide</div>
+						<div data-value = "bispecific formation">Bispecific formation</div>
+						<div data-value = 'change isoelectric point'>Change isoelectric point</div>
+						<div data-value = 'conjugation site'>Conjugation site</div>
+						<div data-value = 'disulfide'>Disulfide</div>
+						<div data-value = 'enhance ADCC'>Enhance ADCC</div>
+						<div data-value = 'enhance CD16 binding'>Enhance CD16 binding</div>
+						<div data-value = 'enhance Fc-effector functions and eliminate complement binding'>Enhance Fc-effector functions and eliminate complement binding</div>
+						<div data-value = 'enhance FcGammaR'>Enhance FcGammaR binding</div>
+						<div data-value = 'enhance FcRn binding'>Enhance FcRn binding</div>
+						<div data-value = 'enforce pairing'>Enforce pairing</div>
+						<div data-value = 'extend half life'>Extend half life</div>
+						<div data-value = 'heterodimer formation hole'>Heterodimer formation hole</div>
+						<div data-value = 'heterodimer formation knob'>Heterodimer formation knob</div>
+						<div data-value = 'heterodimer formation negative charge'>Heterodimer formation negative charge</div>
+						<div data-value = 'heterodimer formation positive charge'>Heterodimer formation positive charge</div>
+						<div data-value = 'hexamer formation'>Hexamer formation</div>
+						<div data-value = 'hinge stabilization'>Hinge stabilization</div>
+						<div data-value = 'increase flexibility'>Increase flexibility</div>
+						<div data-value = 'increase stability'>Increase stability</div>
+						<div data-value = 'modify pI for purification'>Modify pI for purification</div>
+						<div data-value = 'non-functional'>Non-functional mutation</div>
+						<div data-value = 'prevent oxidation'>Prevent oxidation</div>
+						<div data-value = 'prevent Protein A binding'>Prevent Protein A binding</div>
+						<div data-value = 'reduce ADCC'>Reduce ADCC</div>
+						<div data-value = 'reduce ADCC and ADCP'>Reduce ADCC and ADCP</div>
+						<div data-value = 'reduce ADCC and CDC'>Reduce ADCC and CDC</div>
+						<div data-value = 'reduce C1q binding'>Reduce C1q binding</div>
+						<div data-value = 'reduce C1q binding and CDC'>Reduce C1q binding and CDC</div>
+						<div data-value = 'reduce CDC'>Reduce CDC</div>
+						<div data-value = 'reduce effector functions'>Reduce effector functions</div>
+						<div data-value = 'reduce FcGammaR and C1q binding'>Reduce FcGammaR and C1q binding</div>
+						<div data-value = 'reduce FcGammaR binding'>Reduce FcGammaR binding</div>
+						<div data-value = 'reduce FcRn binding'>Reduce FcRn binding</div>
+						<div data-value = 'reduce immunogenicity'>Reduce immunogenicity</div>
+						<div data-value = 'reduce pI'>Reduce pI</div>
+						<div data-value = 'reduce proteolysis'>Reduce proteolysis</div>
+						<div data-value = 'remove disulfide'>Remove disulfide</div>
+						<div data-value = 'remove free cysteine'>Remove free cysteine</div>
+						<div data-value = 'remove glycosylation site'>Remove glycosylation site</div>
+						<div data-value = 'remove standard disulfide'>Remove standard disulfide</div>
+						<div data-value = 'remove unpaired cysteine'>Remove unpaired cysteine</div>
+						<div data-value = 'stabilization'>Stabilization</div>
+						<div class = 'addOtherReason' id='addOtherLReason'>
+							<input type = 'text' id = 'otherLReasonText'></input>
+							<button class = 'add' id = 'add-other-lreason'>Add reason</button>
 						</div>
 
-						<div data-value = 'n'>N-linked</div>
-						<div data-value = 'o'>O-linked</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class = 'group'>
+			<div class = 'special-chain-format'>
+			<div class = 'special-chain-format-arrow' id = "special-chain-format-arrow">Special formats</div>
+				<div class = 'special-chain-menu' id = 'special-chain-menu'>
+					<p><b>Multiple selections are ORed together</b></p>
+					<div data-value = "crossmab">Crossmab</div>
+					<div data-value = "dimer">Dimer</div>
+					<div data-value = "fab">Fab</div>
+					<div data-value = "scfv">scFv</div>
+					<div data-value = "xscfv">XscFv</div>
+					<div id = 'other-special-chain-class'>Other</div>
+					<div class = 'special-chain-enter' id = 'speical-chain-enter'>
+						<input type='text' id = 'special-chain-name'></input>
+						<button class = 'add' id = 'add-special-chain'>Add other</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+		<div class = 'group'>
+			<div class = "ptm">
+				<div class = "ptm-dropdown" id = "PTMdropdown">PTM</div>
+				<div class = "ptm-options" id = "ptmOptions">
+					<div class = "heavyptm" id =  'heavyptm'>
+
+
+
+						<div class="heavytypeArrow" id = 'heavytypeArrow'><b>Heavy chain</b></div>
+						<div class = "heavyPTMtypeMenu" id = 'heavyPTMtypeMenu'>
+
+							<div class = 'bool' id = 'heavyPTM_bool'>
+								<input type = 'radio' name = 'heavyptm_bool' id = 'heavyptm_and' value='AND'>
+								<label for = 'heavyptm_and'>AND</label>
+								<input type = 'radio' name = 'heavyptm_bool' value='OR' id = 'heavyptm_or' checked="checked">
+								<label for = 'heavyptm_or'>OR</label>
+								<input type = 'radio' name = 'heavyptm_bool' id = 'heavyptm_not' value='NOT'>
+								<label for = 'heavyptm_not'>None of</label>		
+							</div>
+
+							<div data-value = "amidation">amidation</div>
+							<div data-value = 'cterclip'>cterclip</div>
+							<div data-value = "deamidation">deamidation</div>
+							<div data-value = "glycation">glycation</div>
+							<div data-value = "hydroxylation">hydroxylation</div>
+							<div data-value = 'isomerization'>isomerization</div>
+							<div data-value = "nterdeformylate">nterdeformylate</div>
+							<div data-value = "nterpca">nterpca</div>
+							<div data-value = "oxidation">oxidation</div>
+							<div data-value = 'succinide-formation'>succinide formation</div>
+							<div data-value = "succinimide-formation">succinimide formation</div>
+						</div>
+
+
+
+					</div>
+					<div class = "lightptm" id = 'lightptm'>
+
+						<div class="lighttypeArrow" id = "lighttypeArrow"><b>Light chain</b></div>
+						<div class = "lightPTMtypeMenu" id = 'lightPTMtypeMenu'>
+
+							<div class = 'bool' id = 'lightPTM_bool'>
+								<input type = 'radio' name = 'lightptm_bool' id = 'lightptm_and' value='AND'>
+								<label for = 'lightptm_and'>AND</label>
+								<input type = 'radio' name = 'lightptm_bool' value='OR' id = 'lightptm_or' checked="checked">
+								<label for = 'lightptm_or'>OR</label>
+								<input type = 'radio' name = 'lightptm_bool' id = 'lightptm_not' value='NOT'>
+								<label for = 'lightptm_not'>None of</label>		
+							</div>
+
+							<div data-value = "amidation">amidation</div>
+							<div data-value = 'cterclip'>cterclip</div>
+							<div data-value = "deamidation">deamidation</div>
+							<div data-value = "glycation">glycation</div>
+							<div data-value = "hydroxylation">hydroxylation</div>
+							<div data-value = 'isomerization'>isomerization</div>
+							<div data-value = "nterdeformylate">nterdeformylate</div>
+							<div data-value = "nterpca">nterpca</div>
+							<div data-value = "oxidation">oxidation</div>
+							<div data-value = 'succinide-formation'>succinide formation</div>
+							<div data-value = "succinimide-formation">succinimide formation</div>
+						</div>
+
+
+					</div>
+				</div>
+			</div>
+
+			<div class = 'glycos' id = 'glycos'>
+
+				<div class = "glycos-dropdown" id = "glycosdropdown">Glycosylation sites</div>
+				<div class = 'glycos-options' id = 'glycosoptions'>
+
+					<div class = 'heavyglycosArrow' id = 'heavyglycosArrow'><b>Heavy glycosylation sites</b></div>
+					<div class = 'heavy-glycos-options' id = 'heavy-glycos-options'>
+
+						<div class="potential-select" id="potential-select">
+							<select class = 'heavyglycospotentialconfirmed' id = 'heavyglycospotentialconfirmed'>
+								<option value = 'default'>Select potential or confirmed</option>
+								<option value = "both">Potential OR confirmed</option>
+								<option value = "potential">Potential</option>
+								<option value = "confirmed">Confirmed</option>
+							</select>
+						</div>
+
+						<div class = 'heavyglycoslinksArrow' id = 'heavyglycoslinksArrow'>Glycosylation links</div>
+						<div class = "heavyglycoslinks" id = "heavyglycoslinks">
+							<div class = 'bool' id = 'heavygylocs_bool'>
+								<input type = 'radio' name = 'heavyglycos_bool' id = 'heavyglycos_and' value='AND'>
+								<label for = 'heavyglycos_and'>AND</label>
+								<input type = 'radio' name = 'heavyglycos_bool' value='OR' id = 'heavyglycos_or' checked="checked">
+								<label for = 'heavyglycos_or'>OR</label>
+								<input type = 'radio' name = 'heavyglycos_bool' id = 'heavyglycos_not' value='NOT'>
+								<label for = 'heavyglycos_not'>None of</label>		
+							</div>
+							<div data-value = 'n'>N-linked</div>
+							<div data-value = 'o'>O-linked</div>
+						</div>
+
+					</div>
+
+					<div class = 'lightglycosArrow' id = 'lightglycosArrow'><b>Light glycosylation sites</b></div>
+					<div class = 'light-glycos-options' id = 'light-glycos-options'>
+						<div class="potential-select" id="potential-select">
+							<select class = 'lightglycospotentialconfirmed' id = 'lightglycospotentialconfirmed'>
+								<option value = 'default'>Select potential or confirmed</option>
+								<option value = "both">Potential OR confirmed</option>
+								<option value = "potential">Potential</option>
+								<option value = "confirmed">Confirmed</option>
+							</select>
+						</div>
+
+						<div class = 'lightglycoslinksArrow' id = 'lightglycoslinksArrow'>Glycosylation links</div>
+						<div class = "lightglycoslinks" id = "lightglycoslinks">
+							<div class = 'bool' id = 'lightgylocs_bool'>
+								<input type = 'radio' name = 'lightglycos_bool' id = 'lightglycos_and' value='AND'>
+								<label for = 'lightglycos_and'>AND</label>
+								<input type = 'radio' name = 'lightglycos_bool' value='OR' id = 'lightglycos_or' checked="checked">
+								<label for = 'lightglycos_or'>OR</label>
+								<input type = 'radio' name = 'lightglycos_bool' id = 'lightglycos_not' value='NOT'>
+								<label for = 'lightglycos_not'>None of</label>		
+							</div>
+
+							<div data-value = 'n'>N-linked</div>
+							<div data-value = 'o'>O-linked</div>
+						</div>
+
 					</div>
 
 				</div>
 
 			</div>
-
 		</div>
 
+		<div class = 'group'>
 
-		<div class="class" id="class">
-			<div class="classArrow" id = 'classArrow'>Antibody Class</div>
-			<div class = "classMenu" id = "classMenu">
-				<p>Multiple selections within each class are ORed together</p>
-				<div class = 'heavy-chain-class-arrow' id = "heavy-chain-class-arrow"><b>Heavy chain class</b></div>
-				<div class = 'heavy-chain-class-menu' id = "heavy-chain-class-menu">
-					<div data-value="Alpha">IgA</div>
-					<div data-value = 'Delta'>IgD</div>
-					<div data-value="Gamma1">IgG1</div>
-					<div data-value ="Gamma2">IgG2</div>
-					<div data-value="Gamma3">IgG3</div>
-					<div data-value="Gamma4">IgG4</div>
-					<div data-value = 'Epsilon'>IgE</div>
-					<div data-value = 'Mu'>IgM</div>
-					<div class = 'heavy-chain-class-enter' id = 'heavy-chain-class-enter'>
-						<input type='text' id = 'heavy-chain-class'></input>
-						<button class = 'add' id = 'add-heavy-chain-class'>Add other</button>
+			<div class="class" id="class">
+				<div class="classArrow" id = 'classArrow'>Antibody Class</div>
+				<div class = "classMenu" id = "classMenu">
+					<p>Multiple selections within each class are ORed together</p>
+					<div class = 'heavy-chain-class-arrow' id = "heavy-chain-class-arrow"><b>Heavy chain class</b></div>
+					<div class = 'heavy-chain-class-menu' id = "heavy-chain-class-menu">
+						<div data-value="Alpha">IgA</div>
+						<div data-value = 'Delta'>IgD</div>
+						<div data-value="Gamma1">IgG1</div>
+						<div data-value ="Gamma2">IgG2</div>
+						<div data-value="Gamma3">IgG3</div>
+						<div data-value="Gamma4">IgG4</div>
+						<div data-value = 'Epsilon'>IgE</div>
+						<div data-value = 'Mu'>IgM</div>
+						<div class = 'heavy-chain-class-enter' id = 'heavy-chain-class-enter'>
+							<input type='text' id = 'heavy-chain-class'></input>
+							<button class = 'add' id = 'add-heavy-chain-class'>Add other</button>
+						</div>
 					</div>
+
+					<div class = 'light-chain-class-arrow' id = "light-chain-class-arrow"><b>Light chain class</b></div>
+					<div class = 'light-chain-class-menu' id = 'light-chain-class-menu'>
+						<div data-value = "kappa">Kappa</div>
+						<div data-value = "lambda">Lambda</div>
+					</div>
+
+
+
 				</div>
+			</div>
 
-				<div class = 'light-chain-class-arrow' id = "light-chain-class-arrow"><b>Light chain class</b></div>
-				<div class = 'light-chain-class-menu' id = 'light-chain-class-menu'>
-					<div data-value = "kappa">Kappa</div>
-					<div data-value = "lambda">Lambda</div>
+
+			<div class = "germline" id = 'germline'>
+				<div class = 'germlinearrow' id = 'germlinearrow'>Germline</div>
+				
+				<div class = 'germlinedropdown' id = 'germlinedropdown'>
+					<div class = 'germlinetype' id = 'germlinetype'>
+						<div class = 'germlineoption' id = 'hcgermline'>
+							<div data-value = 'hc'>HC</div>
+						</div>
+
+						<div class = 'germlineoption' id = hjgermline>
+							<div data-value = 'hj'>HJ</div>
+						</div>
+
+						<div class = 'germlineoption' id = hvgermline>
+							<div data-value = 'hv'>HV</div>
+						</div>
+
+						<div class = 'germlineoption' id = 'lcgermline'>
+							<div data-value = 'lc'>LC</div>
+						</div>
+
+						<div class = 'germlineoption' id = 'ljgermline'>
+							<div data-value = 'lj'>LJ</div>
+						</div>
+
+						<div class = 'germlineoption' id = 'lvgermline'>
+							<div data-value = 'lv'>LV</div>
+						</div>
+
+					</div>
+
+					<div class = 'germlineTypeDetails' id = 'germlineTypeDetails'></div>
 				</div>
-
-
 
 			</div>
 		</div>
 
 
-		<div class = "germline" id = 'germline'>
-			<div class = 'germlinearrow' id = 'germlinearrow'>Germline</div>
-			
-			<div class = 'germlinedropdown' id = 'germlinedropdown'>
-				<div class = 'germlinetype' id = 'germlinetype'>
-					<div class = 'germlineoption' id = 'hcgermline'>
-						<div data-value = 'hc'>HC</div>
-					</div>
+		<div class = 'group'>
+			<div class = 'antibody_name_box' id='antibody_name_box'>
+				<label>Antibody name</label>
+				<input type = 'text' id = 'antibody-name-text'>
+				<button class = 'add' id = 'add-antibody-name'>Add name</button>
 
-					<div class = 'germlineoption' id = hjgermline>
-						<div data-value = 'hj'>HJ</div>
-					</div>
-
-					<div class = 'germlineoption' id = hvgermline>
-						<div data-value = 'hv'>HV</div>
-					</div>
-
-					<div class = 'germlineoption' id = 'lcgermline'>
-						<div data-value = 'lc'>LC</div>
-					</div>
-
-					<div class = 'germlineoption' id = 'ljgermline'>
-						<div data-value = 'lj'>LJ</div>
-					</div>
-
-					<div class = 'germlineoption' id = 'lvgermline'>
-						<div data-value = 'lv'>LV</div>
-					</div>
-
-				</div>
-
-				<div class = 'germlineTypeDetails' id = 'germlineTypeDetails'></div>
 			</div>
 
-		</div>
+			<div class = 'request_box' id='request_box'>
+				<label>INN Request number</label>
+				<input type = 'text' id = 'request'>
+				<button class = 'add' id = 'add-request'>Add number</button>
 
-
-		<div class = 'antibody_name_box' id='antibody_name_box'>
-			<label>Antibody name</label>
-			<input type = 'text' id = 'antibody-name-text'>
-			<button class = 'add' id = 'add-antibody-name'>Add name</button>
-
-		</div>
-
-		<div class = 'request_box' id='request_box'>
-			<label>INN Request number</label>
-			<input type = 'text' id = 'request'>
-			<button class = 'add' id = 'add-request'>Add number</button>
-
+			</div>
 		</div>
 
 
