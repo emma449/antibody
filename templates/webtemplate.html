@@ -325,89 +325,21 @@
 
 		</div>
 
-		<div class = "type" id = "type">
-			<div class = "typeArrow" id = 'typeArrow'>Antibody Type</div>
-			<div class = "typeMenu" id = "typeMenu">
-				<div class = 'bool' id = 'type_bool'>
-					<input type = 'radio' name = 'type_bool' id = 'type_and' value='AND'>
-					<label for = 'type_and'>AND</label>
-					<input type = 'radio' name = 'type_bool' value='OR' id = 'type_or' checked="checked">
-					<label for = 'type_or'>OR</label>
-				</div>
-				<div data-value="conjugated">Conjugated</div>
-				<div  data-value="fusion" >Fusion</div>
-				<div class = 'antibody-type-enter' id = 'antibody-type-enter'>
-					<input type='text' id = 'other-antibody-type'></input>
-					<button class = 'add' id = 'add-antibody-type'>Add other</button>
-				</div>
-			</div>
-		</div>
-
-
-		<div class = 'specificity' id = 'specificity'>
-			<div class = 'specificityArrow' id = 'specificityArrow'>Antibody Specificity</div>
-			<div class = 'specificityMenu' id = 'specificityMenu'>
-				<p><b>Multiple selections within each class are ORed together</b></p>
-				<div data-value = 'monospecific'>Monospecific</div>
-				<div class = 'specific' id = 'specific'>Multispecific</div>
-				<div class = 'multi-options' id = 'multi-options'>
-					<div data-value = 'bispecific'>Bispecific</div>
-					<div data-value = 'trispecific'>Trispecific</div>
-					<div data-value = 'tetraspecific'>Tetraspecific</div>
-				</div>
-			</div>
-		</div>
-
-
-
-
-		<div class="class" id="class">
-			<div class="classArrow" id = 'classArrow'>Antibody Class</div>
-			<div class = "classMenu" id = "classMenu">
-				<p>Multiple selections within each class are ORed together</p>
-				<div class = 'heavy-chain-class-arrow' id = "heavy-chain-class-arrow"><b>Heavy chain class</b></div>
-				<div class = 'heavy-chain-class-menu' id = "heavy-chain-class-menu">
-					<div data-value="Alpha">IgA</div>
-					<div data-value = 'Delta'>IgD</div>
-					<div data-value="Gamma1">IgG1</div>
-					<div data-value ="Gamma2">IgG2</div>
-					<div data-value="Gamma3">IgG3</div>
-					<div data-value="Gamma4">IgG4</div>
-					<div data-value = 'Epsilon'>IgE</div>
-					<div data-value = 'Mu'>IgM</div>
-					<div class = 'heavy-chain-class-enter' id = 'heavy-chain-class-enter'>
-						<input type='text' id = 'heavy-chain-class'></input>
-						<button class = 'add' id = 'add-heavy-chain-class'>Add other</button>
-					</div>
-				</div>
-
-				<div class = 'light-chain-class-arrow' id = "light-chain-class-arrow"><b>Light chain class</b></div>
-				<div class = 'light-chain-class-menu' id = 'light-chain-class-menu'>
-					<div data-value = "kappa">Kappa</div>
-					<div data-value = "lambda">Lambda</div>
-				</div>
-
-
-
-			</div>
-		</div>
-
-
-		<div class = 'special-chain-format'>
-		<div class = 'special-chain-format-arrow' id = "special-chain-format-arrow">Format</div>
-			<div class = 'special-chain-menu' id = 'special-chain-menu'>
+		<div class = 'cdr' id = 'cdr'>
+			<div class="cdrArrow" id = "cdrArrow">CDR Source</div>
+			<div class = 'cdrsourcemenu' id = 'cdrsourcemenu'>
 				<p><b>Multiple selections are ORed together</b></p>
-				<div data-value = "crossmab">Crossmab</div>
-				<div data-value = "dimer">Dimer</div>
-				<div data-value = "fab">Fab</div>
-				<div data-value = "scfv">scFv</div>
-				<div data-value = "xscfv">XscFv</div>
-				<div id = 'other-special-chain-class'>Other</div>
-				<div class = 'special-chain-enter' id = 'speical-chain-enter'>
-					<input type='text' id = 'special-chain-name'></input>
-					<button class = 'add' id = 'add-special-chain'>Add other</button>
-				</div>
+				<div data-value = 'Lama pacos'>Alpaca (Lama pacos)</div>
+				<div data-value = 'Rattus norvegicus'>Brown rat (Rattus norvegicus)</div>
+				<div data-value= 'Camelus bactrianus'>Camelus bactrianus</div>
+				<div data-value = 'Oryctolagus cuniculus'>European rabbit (Oryctolagus cuniculus)</div>
+				<div data-value = 'Mus musculus'>House mouse (Mus musculus)</div>
+				<div data-value = 'Homo sapiens'>Human (Homo sapiens)</div>
+				<div data-value = 'Lama glama'>Llama (Lama glama)</div>
+
 			</div>
+
+
 		</div>
 
 
@@ -452,6 +384,43 @@
 			</div>
 		</div>
 
+
+
+
+		<div class = 'specificity' id = 'specificity'>
+			<div class = 'specificityArrow' id = 'specificityArrow'>Antibody Specificity</div>
+			<div class = 'specificityMenu' id = 'specificityMenu'>
+				<p><b>Multiple selections within each class are ORed together</b></p>
+				<div data-value = 'monospecific'>Monospecific</div>
+				<div class = 'specific' id = 'specific'>Multispecific</div>
+				<div class = 'multi-options' id = 'multi-options'>
+					<div data-value = 'bispecific'>Bispecific</div>
+					<div data-value = 'trispecific'>Trispecific</div>
+					<div data-value = 'tetraspecific'>Tetraspecific</div>
+				</div>
+			</div>
+		</div>
+
+
+
+
+		<div class = "type" id = "type">
+			<div class = "typeArrow" id = 'typeArrow'>Antibody Type (Conjugated/Fusion)</div>
+			<div class = "typeMenu" id = "typeMenu">
+				<div class = 'bool' id = 'type_bool'>
+					<input type = 'radio' name = 'type_bool' id = 'type_and' value='AND'>
+					<label for = 'type_and'>AND</label>
+					<input type = 'radio' name = 'type_bool' value='OR' id = 'type_or' checked="checked">
+					<label for = 'type_or'>OR</label>
+				</div>
+				<div data-value="conjugated">Conjugated</div>
+				<div  data-value="fusion" >Fusion</div>
+				<div class = 'antibody-type-enter' id = 'antibody-type-enter'>
+					<input type='text' id = 'other-antibody-type'></input>
+					<button class = 'add' id = 'add-antibody-type'>Add other</button>
+				</div>
+			</div>
+		</div>
 
 		<div class = 'mutation-group'>
 
@@ -610,6 +579,26 @@
 		</div>
 
 
+		<div class = 'special-chain-format'>
+		<div class = 'special-chain-format-arrow' id = "special-chain-format-arrow">Special formats</div>
+			<div class = 'special-chain-menu' id = 'special-chain-menu'>
+				<p><b>Multiple selections are ORed together</b></p>
+				<div data-value = "crossmab">Crossmab</div>
+				<div data-value = "dimer">Dimer</div>
+				<div data-value = "fab">Fab</div>
+				<div data-value = "scfv">scFv</div>
+				<div data-value = "xscfv">XscFv</div>
+				<div id = 'other-special-chain-class'>Other</div>
+				<div class = 'special-chain-enter' id = 'speical-chain-enter'>
+					<input type='text' id = 'special-chain-name'></input>
+					<button class = 'add' id = 'add-special-chain'>Add other</button>
+				</div>
+			</div>
+		</div>
+
+
+
+
 		<div class = "ptm">
 			<div class = "ptm-dropdown" id = "PTMdropdown">PTM</div>
 			<div class = "ptm-options" id = "ptmOptions">
@@ -740,10 +729,40 @@
 
 			</div>
 
-
 		</div>
 
 
+		<div class="class" id="class">
+			<div class="classArrow" id = 'classArrow'>Antibody Class</div>
+			<div class = "classMenu" id = "classMenu">
+				<p>Multiple selections within each class are ORed together</p>
+				<div class = 'heavy-chain-class-arrow' id = "heavy-chain-class-arrow"><b>Heavy chain class</b></div>
+				<div class = 'heavy-chain-class-menu' id = "heavy-chain-class-menu">
+					<div data-value="Alpha">IgA</div>
+					<div data-value = 'Delta'>IgD</div>
+					<div data-value="Gamma1">IgG1</div>
+					<div data-value ="Gamma2">IgG2</div>
+					<div data-value="Gamma3">IgG3</div>
+					<div data-value="Gamma4">IgG4</div>
+					<div data-value = 'Epsilon'>IgE</div>
+					<div data-value = 'Mu'>IgM</div>
+					<div class = 'heavy-chain-class-enter' id = 'heavy-chain-class-enter'>
+						<input type='text' id = 'heavy-chain-class'></input>
+						<button class = 'add' id = 'add-heavy-chain-class'>Add other</button>
+					</div>
+				</div>
+
+				<div class = 'light-chain-class-arrow' id = "light-chain-class-arrow"><b>Light chain class</b></div>
+				<div class = 'light-chain-class-menu' id = 'light-chain-class-menu'>
+					<div data-value = "kappa">Kappa</div>
+					<div data-value = "lambda">Lambda</div>
+				</div>
+
+
+
+			</div>
+		</div>
+		
 
 		<div class = "germline" id = 'germline'>
 			<div class = 'germlinearrow' id = 'germlinearrow'>Germline</div>
@@ -798,22 +817,7 @@
 
 
 
-		<div class = 'cdr' id = 'cdr'>
-			<div class="cdrArrow" id = "cdrArrow">CDR Source</div>
-			<div class = 'cdrsourcemenu' id = 'cdrsourcemenu'>
-				<p><b>Multiple selections are ORed together</b></p>
-				<div data-value = 'Lama pacos'>Alpaca (Lama pacos)</div>
-				<div data-value = 'Rattus norvegicus'>Brown rat (Rattus norvegicus)</div>
-				<div data-value= 'Camelus bactrianus'>Camelus bactrianus</div>
-				<div data-value = 'Oryctolagus cuniculus'>European rabbit (Oryctolagus cuniculus)</div>
-				<div data-value = 'Mus musculus'>House mouse (Mus musculus)</div>
-				<div data-value = 'Homo sapiens'>Human (Homo sapiens)</div>
-				<div data-value = 'Lama glama'>Llama (Lama glama)</div>
 
-			</div>
-
-
-		</div>
 
 		<div class = 'search_buttons'>
 			<button class = 'submit' id = 'submit'>Submit</button>
@@ -2399,6 +2403,11 @@ submit.addEventListener('click', async (e) => {
 		if (result.Antibody_name) {
 			const antibodyname = document.createElement('div');
 			antibodyname.textContent = result.Antibody_name;
+			if (result.Antibody_name.includes('DEFER') || result.Antibody_name.includes('WITHDRAWN')) {
+				antibodyname.style.backgroundColor = 'gray';
+				antibodyname.style.fontWeight = 'bold';
+			}
+
 			info.appendChild(antibodyname); //add antibody name to the info in the result
 		}
 		const request = document.createElement('div');
@@ -2513,10 +2522,27 @@ submit.addEventListener('click', async (e) => {
 			}
 
 			if (key.includes('Mutation')) {
-				result[key].forEach(mutation=> {
-					displayValue(mutation, key, more_info);
-				});
+					const mutation_dic = {}; //group same mutation type and instances together
+					result[key].forEach(mutation=> {
+						for (const [mutationkey, mutationval] of Object.entries(mutation)) {
+							if (mutationkey.startsWith('Mutation')) {
+								const label = key + mutationkey.slice(mutationkey.length - 3);
+
+								if (!mutation_dic[label]) {
+									mutation_dic[label] = [];
+								}
+
+								mutation_dic[label].push(`${mutationval.join(', ')} (${mutation.Reason})`); //eg MutationH[0]: L439P (non-functional natural mutation)
+
+							}
+						}
+					});
+
+					for (const [label, mutations] of Object.entries(mutation_dic)) {
+						more_info.append(`${label}: ${mutations.join('; ')}\n`);
+					}
 			}
+
 		}
 
 		const more_btn = document.createElement('button');
@@ -2531,8 +2557,22 @@ submit.addEventListener('click', async (e) => {
 		const heavy_kabat = {};
 		const light_kabat = {};
 
-		for (const [key, val] of Object.entries(result)) {
+		const excluded_keys = [
+			'Format',
+			'AbML',
+			'Antigen',
+			'HeavyChainClass',
+			'LightChainClass',
+			'CDRSource',
+			'Conjugate',
+			'Request',
+			'Antibody_name'
+		]; //these are present in more_info, so they don't need to be added again
 
+		for (const [key, val] of Object.entries(result)) {
+			if (excluded_keys.includes(key)) {
+				continue;
+			}
 
 			if (key.includes('CDRKabat')) {
 				const kabat_key = key.slice(8); //just instances (CDRKabatL1[1] will become L1[1])

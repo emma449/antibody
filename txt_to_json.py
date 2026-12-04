@@ -5,6 +5,20 @@ import re
 import traceback
 from pymongo import MongoClient 
 import config
+import argparse
+
+
+
+#connect to argument parser and add code to process an -all command in command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+	'--all',
+	action='store_true',
+	help='Include withdrawn and deferred antibodies'
+)
+
+args = parser.parse_args()
 
 
 myclient = MongoClient("mongodb://" + config.mongodb_server + ":" + config.mongodb_port + "/") 
@@ -621,21 +635,22 @@ wrong_files = Collection.delete_many({
 	}
 })
 
-withdrawn_files = Collection.delete_many({
-	'Antibody_name': {
-	'$regex': r'WITHDRAWN',
-	'$options': 'i'
-	}
-})
+#if the -all comand is not added to the command line, then withdrawn and deferred files are removed from the dataset
+if not args.all:
+	withdrawn_files = Collection.delete_many({
+		'Antibody_name': {
+		'$regex': r'WITHDRAWN',
+		'$options': 'i'
+		}
+	})
 
-defer_files = Collection.delete_many({
-	'Antibody_name': {
-	'$regex': r'DEFER',
-	'$options': 'i'
-	}
-})
+	defer_files = Collection.delete_many({
+		'Antibody_name': {
+		'$regex': r'DEFER',
+		'$options': 'i'
+		}
+	})
 
-print(len(requests))
 
 
 
