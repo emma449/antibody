@@ -2455,11 +2455,18 @@ submit.addEventListener('click', async (e) => {
 			const antibodyname = document.createElement('div');
 			antibodyname.textContent = result.Antibody_name;
 			if (result.Antibody_name.includes('DEFER') || result.Antibody_name.includes('WITHDRAWN')) {
-				antibodyname.style.backgroundColor = 'gray';
+				record.style.backgroundColor = 'gray';
 				antibodyname.style.fontWeight = 'bold';
 			}
 
 			info.appendChild(antibodyname); //add antibody name to the info in the result
+		}
+
+		if (result.ID) {
+			const id = document.createElement('div');
+			id.textContent = result.ID;
+			id.style.color = 'gray';
+			info.appendChild(id);
 		}
 		const request = document.createElement('div');
 		request.textContent = result.Request;
@@ -2617,7 +2624,8 @@ submit.addEventListener('click', async (e) => {
 			'CDRSource',
 			'Conjugate',
 			'Request',
-			'Antibody_name'
+			'Antibody_name',
+			'ID'
 		]; //these are present in more_info, so they don't need to be added again
 
 		for (const [key, val] of Object.entries(result)) {
