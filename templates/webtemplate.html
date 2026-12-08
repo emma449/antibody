@@ -855,14 +855,18 @@
 				<label>Antibody name</label>
 				<input type = 'text' id = 'antibody-name-text'>
 				<button class = 'add' id = 'add-antibody-name'>Add name</button>
-
 			</div>
 
 			<div class = 'request_box' id='request_box'>
 				<label>INN Request number</label>
 				<input type = 'text' id = 'request'>
 				<button class = 'add' id = 'add-request'>Add number</button>
+			</div>
 
+			<div class = 'request_box' id='id_box'>
+				<label>ID</label>
+				<input type = 'text' id = 'antibody_id'>
+				<button class = 'add' id = 'add-id'>Add ID</button>
 			</div>
 		</div>
 
@@ -900,7 +904,8 @@ const searchFilters = {
     lightglycosDic: {'potentialconfirmed': null, 'links': [], 'bool': 'OR'},
     specialChain: [],
     antibody_name: [],
-    requests: []
+    requests: [],
+    ids: []
 };
 
 
@@ -930,7 +935,8 @@ function getDefaultFilters() {
 	    lightglycosDic: {'potentialconfirmed': null, 'links': [], 'bool': 'OR'},
 	    specialChain: [],
 	    antibody_name: [],
-	    requests: []
+	    requests: [],
+	    ids: []
 	};
 
 }
@@ -1965,7 +1971,45 @@ add_request.addEventListener('click', () => {
 	request.value = "";
 });
 
+//ID
+const antibody_id = document.getElementById('antibody_id');
+const add_id = document.getElementById('add-id');
+const id_box = document.getElementById('id_box');
 
+add_id.addEventListener('click', () => {
+	const ID = antibody_id.value.trim();
+	if (!ID) return;
+	const newID = document.createElement('div');
+	newID.textContent = ID;
+	newID.dataset.value = ID;
+	newID.classList.add("selected", 'rid_val'); //class 'rid_val' marks value to delete for reset filters
+	if (!searchFilters.ids.includes(ID)) {
+		searchFilters.ids.push(ID);
+		console.log(searchFilters)
+	} else {
+		return;
+	}
+
+
+	//create remove button with class name remove-request
+	const removeBtn = document.createElement('button');
+	removeBtn.textContent = 'x';
+	removeBtn.classList.add('remove-request');
+
+	//make remove button remove searched request when clicked
+	removeBtn.addEventListener('click', (e) => {
+		e.stopPropagation();
+		searchFilters.ids = searchFilters.ids.filter(v => v !== ID);
+		newID.remove();
+
+	});
+
+	newID.appendChild(removeBtn);
+
+	id_box.insertBefore(newID, antibody_id);
+	
+	antibody_id.value = "";
+});
 
 //germline
 const germlinearrow = document.getElementById('germlinearrow');
@@ -2236,6 +2280,12 @@ submit.addEventListener('click', async (e) => {
 		const name_val = antibody_name_text.value.trim(); //value that user has typed into the search box
 		query.antibody_name.push(name_val); //push that value into the query so it is searched against the database
 		searchFilters.antibody_name = []; //delete old search from the search filters
+	}
+
+	if (searchFilters.ids.length === 0 && antibody_id.value.trim() !== '') {
+		const id_val = antibody_id.value.trim(); //value that user has typed into the search box
+		query.ids.push(id_val); //push that value into the query so it is searched against the database
+		searchFilters.ids = []; //delete old search from the search filters
 	}
 
 	//make it so that antigen name and gene are entered to the dic without the user having to click the add button

@@ -297,7 +297,15 @@ def build_query(filters):
 			}
 		})
 
-
+	if filters.get('ids'):
+		cleaned_ids = normalise_list(filters.get('ids'))
+		ids_query = '|'.join(cleaned_ids)
+		requests_names.append({
+			'ID':{
+				'$regex': ids_query,
+				'$options': 'i'
+			}
+		})
 
 	if filters.get('germlineDic'):
 		germline_map = {
