@@ -66,12 +66,13 @@
 		}
 
 		.container {
-			width: 75%;
+			width: 90%;
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 			gap: 10px 30px;
-			align-items: stretch;
+			align-items: start;
 			background-color: white;
+			gap: 16px;
 			padding: 20px;
 			border-radius: 10px;
 			box-shadow: 2px 2px 10px;
@@ -80,6 +81,7 @@
 
 
 		}
+
 
 		.container > .search_buttons {
 			background-color: white;
@@ -92,8 +94,6 @@
 			margin: 0;
 			row-gap: 0;
 		}
-
-
 
 		.submit {
 			background-color: cornsilk;
@@ -263,9 +263,23 @@
 		}
 
 		input[type=text] {
-			margin-bottom: 1rem;
+			margin-bottom: 0;
 			margin-left: 1rem;
-			width: 25%;
+		}
+
+		.antibody_name_box label, .request_box label {
+			display: block;
+			margin-bottom: 8px;
+		}
+
+		.antibody_name_box input[type="text"], .request_box input[type="text"] {
+			width: 60%;
+			margin: 0;
+		}
+
+		.antibody_name_box .add, .request_box .add {
+			float: right;
+			margin: 0;
 		}
 
 		.bool {
@@ -285,6 +299,31 @@
 		.container > div {
 			margin: 0;
 			min-width: 0;
+		}
+
+		/* Keep related filters together */
+		.container > .group {
+			display: flex;
+			flex-direction: column;
+			align-self: start;
+			gap: 8px;
+			padding: 14px;
+			background-color: white;
+			border: 1px solid #d6dfe7;
+			border-radius: 8px;
+			min-width: 0;
+		}
+
+		/* Remove inconsistent margins within groups */
+		.group > div {
+			margin: 0;
+			min-width: 0;
+		}
+
+		/* Separate filters within each group */
+		.group > div:not(:last-child) {
+			border-bottom: 1px solid #e5e7eb;
+			padding-bottom: 8px;
 		}
 
 	</style>
@@ -2770,6 +2809,19 @@ function generateFasta(result) {
 function displayValue(value, key, element, indent = 0) {
 
 	const spaces = "  ".repeat(indent);
+
+	if ((key === "Chain" || key.endsWith(" Chain")) && Array.isArray(value)) {
+
+		value.forEach(chain => {
+
+			for (const [instance, sequence] of Object.entries(chain)) {
+
+				element.append(`${spaces}${key}${instance}:\n${sequence}\n`);
+			}
+		});
+
+		return;
+	}
 
     if (Array.isArray(value)) {
 
