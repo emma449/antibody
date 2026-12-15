@@ -10,16 +10,24 @@
 			box-sizing: border-box;
 			margin: 0;
 			padding: 0;
+			font-family: sans-serif;
 		}
 		body {
 			display: flex;
 			flex-direction:column;
 			align-items: center;
 			justify-content: center;
+			background-color: lightgrey;
 		}
 		h1 {
 			text-align: center;
 			font-size: 50px;
+			margin-top: 1rem;
+			color: #4A4848;
+		}
+		.search_info {
+			margin: 1rem;
+			font-family: sans-serif;
 		}
 
 		.download_btn, .download_seq_btn {
@@ -43,6 +51,7 @@
 
 		.download_btn, .download_seq_btn {
 			float: right;
+			background-color: #CCC6C6;
 		}
 
 		.more_btn {
@@ -54,6 +63,7 @@
 		.more_info, .even_more_info {
 			font-family: "Times New Roman", Times, serif;
 			padding-left: 2px;
+			background-color: white;
 		}
 
 		.selected {
@@ -214,6 +224,7 @@
 			word-wrap: break-word;
 			overflow-wrap: anywhere;
 			max-width: 100%;
+			background-color: white;
 		}
 
 		.info {
@@ -230,9 +241,7 @@
 			font-size: 0.9rem;
 		}
 
-		.info,
-		.more_info,
-		.even_more_info {
+		.info, .more_info, .even_more_info {
 		    box-sizing: border-box;
 		    width: 100%;
 		    white-space: pre-wrap;
@@ -285,6 +294,7 @@
 		.container > div {
 			margin: 0;
 			min-width: 0;
+			background-color: white;
 		}
 
 		/* Keep related filters together */
@@ -304,6 +314,7 @@
 		.group > div {
 			margin: 0;
 			min-width: 0;
+			background-color: white;
 		}
 
 		/* Separate filters within each group */
@@ -321,7 +332,7 @@
 <h1>Antibody Search</h1>
 
 <div class = 'search_info' id = 'search_info'>
-	<p>Multiple selection criteria create a query in which each separate criterion is joined by an 'AND'. Exceptions are searches for multiple request numbers and multiple antibody names, which are joined by an 'OR'.</p>
+	<p>Multiple selection criteria create a query. Each separate criterion is joined by an 'AND'. Exceptions are searches for multiple request numbers and multiple antibody names, which are joined with 'OR'.</p>
 </div>
 
 	<div class="container">

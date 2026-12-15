@@ -306,6 +306,13 @@ def build_query(filters):
 				'$options': 'i'
 			}
 		})
+		requests_names.append({
+			'ID without hyphens':{
+				'$regex': ids_query,
+				'$options': 'i'
+			}
+		})
+
 
 	if filters.get('germlineDic'):
 		germline_map = {

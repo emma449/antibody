@@ -560,6 +560,15 @@ for entry in os.scandir(folder_path):
 
 						new_json[type_key] = value.strip()
 
+					elif key == 'ID':
+						if '-' in value:
+							no_punc_id = value.strip().replace('-', '') #remove hyphen from the ID, as inconsistent in fields whether IDs have hyphens or not
+						else:
+							no_punc_id = value.strip()
+						new_json[key] = value.strip()
+						new_json['ID without hyphens'] = no_punc_id #all JSONs now have a field with the hyphen-less ID for user search queries.
+
+
 					elif 'Positions' in key:
 						if value.strip() =='NONE':
 							positions == [0]
