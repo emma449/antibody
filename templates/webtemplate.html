@@ -2271,7 +2271,7 @@ submit.addEventListener('click', async (e) => {
 	console.log(`query: ${query}`);
 
 	//make it so that request is added to search filters without having to click add request
-	if (searchFilters.requests.length === 0 && request.value.trim() !== '') {
+	if (request.value.trim() !== '') {
 		console.log('request working');
 		const req_val = request.value.trim();
 		query.requests.push(req_val);
@@ -2280,13 +2280,13 @@ submit.addEventListener('click', async (e) => {
 	}
 
 
-	if (searchFilters.antibody_name.length === 0 && antibody_name_text.value.trim() !== '') {
+	if (antibody_name_text.value.trim() !== '') {
 		const name_val = antibody_name_text.value.trim(); //value that user has typed into the search box
 		query.antibody_name.push(name_val); //push that value into the query so it is searched against the database
 		searchFilters.antibody_name = []; //delete old search from the search filters
 	}
 
-	if (searchFilters.ids.length === 0 && antibody_id.value.trim() !== '') {
+	if (antibody_id.value.trim() !== '') {
 		const id_val = antibody_id.value.trim(); //value that user has typed into the search box
 		query.ids.push(id_val); //push that value into the query so it is searched against the database
 		searchFilters.ids = []; //delete old search from the search filters
@@ -2294,7 +2294,7 @@ submit.addEventListener('click', async (e) => {
 
 	//make it so that antigen name and gene are entered to the dic without the user having to click the add button
 	console.log(antigenNameText.value);
-	if (searchFilters.antigenDic.names.length === 0 && antigenNameText.value.trim() !== '') {
+	if (antigenNameText.value.trim() !== '') {
 		console.log('running the antigen names bit');
 		const antigen_name_val = antigenNameText.value.trim();
 		console.log(antigen_name_val);
@@ -2303,7 +2303,7 @@ submit.addEventListener('click', async (e) => {
 		searchFilters.antigenDic.names = []; //delete old search from the search filters
 	}
 
-	if (searchFilters.antigenDic.genes.length === 0 && antigenGeneText.value.trim() !== '') {
+	if (antigenGeneText.value.trim() !== '') {
 		const gene_val = antigenGeneText.value.trim();
 		query.antigenDic.genes.push(gene_val);
 		searchFilters.antigenDic.genes = []; //delete old search from the search filters
@@ -2633,7 +2633,7 @@ submit.addEventListener('click', async (e) => {
 				more_info.append(`${key}: ${result[key].Species} ${result[key].GeneID}\n`); //germline information (species and gene ID) is displayed on one line
 			}
 
-			if (key.includes('Mutation')) {
+			if (key.includes('Mutation')&&!key.includes('Note')) { //deals with arrays, and mutation_note is not an array
 					const mutation_dic = {}; //group same mutation type and instances together
 					result[key].forEach(mutation=> {
 						for (const [mutationkey, mutationval] of Object.entries(mutation)) {

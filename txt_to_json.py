@@ -610,6 +610,8 @@ for entry in os.scandir(folder_path):
 			traceback.print_exc()
 			continue
 
+
+
 result = Collection.delete_many({
 	'Request': {
 	'$regex': r'\.txt',
@@ -661,6 +663,7 @@ if not args.all:
 	})
 
 
+print(Collection.find_one({'Request': '12199'}))
 
 
 print(f'deleted {result.deleted_count} documents')
