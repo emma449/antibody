@@ -28,6 +28,7 @@
 		.search_info {
 			margin: 1rem;
 			font-family: sans-serif;
+			text-align: center;
 		}
 
 		.download_btn, .download_seq_btn {
@@ -81,18 +82,17 @@
 			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 			gap: 10px 30px;
 			align-items: stretch;
-			background-color: white;
+			background-color: #EDE6E6;
 			gap: 16px;
 			padding: 20px;
 			border-radius: 10px;
 			box-shadow: 2px 2px 10px;
 			margin: 2rem 0;
-			border-color: steelblue;
 		}
 
 
 		.container > .search_buttons {
-			background-color: white;
+			background-color: #EDE6E6;
 			border-top: 2px solid;
 
 		}
@@ -225,11 +225,17 @@
 			overflow-wrap: anywhere;
 			max-width: 100%;
 			background-color: white;
+
 		}
 
 		.info {
 			border: 1px solid;
 			border-bottom: 0.5px solid #ddd;
+		}
+		.results > :last-child {
+			border-bottom: 1px solid black;
+			margin-bottom: 2rem;
+
 		}
 
 		.more_info, .even_more_info {
@@ -332,7 +338,8 @@
 <h1>Antibody Search</h1>
 
 <div class = 'search_info' id = 'search_info'>
-	<p>Multiple selection criteria create a query. Each separate criterion is joined by an 'AND'. Exceptions are searches for multiple request numbers and multiple antibody names, which are joined with 'OR'.</p>
+	<p>Multiple selection criteria create a query. Each separate criterion is joined by an 'AND'.</p>
+	<p>Exceptions are searches for multiple request numbers and multiple antibody names, which are joined with 'OR'.</p>
 </div>
 
 	<div class="container">
@@ -2670,7 +2677,6 @@ submit.addEventListener('click', async (e) => {
 			'LightChainClass',
 			'CDRSource',
 			'Conjugate',
-			'Request',
 			'Antibody_name',
 			'ID'
 		]; //these are present in more_info, so they don't need to be added again
